@@ -6,143 +6,212 @@
     <title>Nasira's English Tutor — Privacy Policy</title>
     <meta
       name="description"
-      content="Privacy policy for Nasira's English Tutor, an on-device AI study and notebook app for Android. No account, no ads, no tracking."
+      content="Privacy policy for Nasira's English Tutor, a spoken English practice app for Android. No account, no ads, no saved history; messages go over HTTPS to a third-party AI service and speech uses your phone's services."
     />
-    <meta name="theme-color" content="#1c5876" />
+    <meta name="theme-color" content="#F7F3EA" />
     <style>
       :root {
-        --brand: #1c5876;
-        --brand-deep: #0e3d54;
-        --accent: #f2c14e;
-        --bg: #f6f5f0;
-        --surface: #fffdf8;
-        --surface-2: #efede5;
-        --line: #d9d6c9;
-        --ink: #141820;
-        --muted: #4b5158;
-        --soft: #7c8184;
-        --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
-        --font-ui: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --paper: #f7f3ea;
+        --raised: #fffdf8;
+        --inset: #efe8da;
+        --ink: #1f1b16;
+        --ink-soft: #4a4339;
+        --muted: #7b7265;
+        --line: #ddd4c4;
+        --accent: #b4462f;
+        --accent-soft: #f2ded6;
+        --sage: #4f6b56;
+        --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+        --sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        background: var(--bg);
+        background: var(--paper);
         color: var(--ink);
-        font-family: var(--font-ui);
+        font-family: var(--sans);
         font-size: 16px;
-        line-height: 1.65;
+        line-height: 1.68;
         -webkit-font-smoothing: antialiased;
       }
 
       .wrap {
-        max-width: 740px;
+        max-width: 720px;
         margin: 0 auto;
-        padding: 0 22px 96px;
+        padding: 0 24px 96px;
       }
 
       header.top {
-        padding: 44px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
       }
 
       .mark {
         display: flex;
         align-items: center;
-        gap: 11px;
-        font-family: var(--font-display);
-        font-size: 1.24rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        gap: 12px;
+        min-width: 0;
       }
 
       .mark svg {
-        width: 36px;
-        height: 36px;
-        border-radius: 9px;
+        width: 40px;
+        height: 40px;
         flex-shrink: 0;
       }
 
-      h1 {
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: clamp(2rem, 6vw, 2.6rem);
-        line-height: 1.06;
-        letter-spacing: -0.025em;
-        margin: 34px 0 0;
+      .mark-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
       }
 
-      .kicker {
-        font-size: 0.68rem;
+      .eyebrow {
+        font-family: var(--sans);
+        font-size: 0.63rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--soft);
-        margin: 0;
+        color: var(--accent);
+        line-height: 1.3;
+      }
+
+      .mark-name {
+        font-family: var(--serif);
+        font-size: 1.42rem;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .mark-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.3rem, 7vw, 3.5rem);
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+        margin: 38px 0 0;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .lede {
+        margin: 18px 0 0;
+        max-width: 34em;
+        color: var(--ink-soft);
+        font-size: 1.04rem;
       }
 
       .meta {
-        margin: 16px 0 0;
-        padding: 14px 16px;
-        background: var(--surface);
+        margin: 26px 0 0;
+        padding: 16px 18px;
+        background: var(--raised);
         border: 1px solid var(--line);
-        border-radius: 12px;
+        border-radius: 14px;
         font-size: 0.84rem;
         color: var(--muted);
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 6px 18px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 6px 20px;
       }
 
       .meta b {
         color: var(--ink);
-        font-weight: 650;
+        font-weight: 700;
+      }
+
+      .meta code {
+        background: transparent;
+        border: 0;
+        padding: 0;
       }
 
       .callout {
         margin: 30px 0 0;
-        padding: 20px 20px 18px;
-        background: var(--brand);
-        color: #fff;
-        border-radius: 14px;
+        padding: 20px 22px 18px;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 4px 16px 16px 16px;
       }
 
-      .callout p {
+      .callout .kicker {
+        margin: 0 0 8px;
+        font-size: 0.63rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .callout ul {
         margin: 0;
-        font-size: 0.94rem;
-        line-height: 1.6;
-        color: #fff;
+        padding-left: 18px;
       }
 
-      .callout p + p {
-        margin-top: 12px;
-        opacity: 0.9;
+      .callout li {
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+
+      .callout li:last-child {
+        margin-bottom: 0;
+      }
+
+      .callout li::marker {
+        color: var(--accent);
+      }
+
+      .callout strong {
+        color: var(--ink);
+      }
+
+      main {
+        display: block;
       }
 
       h2 {
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 1.34rem;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-        margin: 46px 0 12px;
-        padding-top: 22px;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 1.72rem;
+        letter-spacing: -0.01em;
+        line-height: 1.16;
+        margin: 50px 0 12px;
+        padding-top: 24px;
         border-top: 1px solid var(--line);
+        color: var(--ink);
       }
 
       h3 {
+        font-family: var(--sans);
         font-size: 0.98rem;
         font-weight: 700;
         letter-spacing: -0.005em;
-        margin: 24px 0 8px;
+        margin: 26px 0 8px;
+        color: var(--ink);
       }
 
       p,
       li {
-        color: var(--muted);
+        color: var(--ink-soft);
       }
 
       p {
@@ -159,78 +228,90 @@
       }
 
       li::marker {
-        color: var(--brand);
+        color: var(--accent);
       }
 
       strong {
         color: var(--ink);
-        font-weight: 650;
-      }
-
-      .callout strong {
-        color: #fff;
+        font-weight: 700;
       }
 
       a {
-        color: var(--brand);
+        color: var(--accent);
         text-decoration: underline;
-        text-underline-offset: 2px;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: var(--ink);
       }
 
       code {
-        font-family: ui-monospace, 'SF Mono', Consolas, monospace;
-        font-size: 0.86em;
-        background: var(--surface-2);
-        border: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 0.84em;
+        background: var(--inset);
         border-radius: 5px;
-        padding: 1px 5px;
+        padding: 1px 6px;
         color: var(--ink);
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+        margin: 8px 0 22px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--raised);
       }
 
       table {
         width: 100%;
+        min-width: 520px;
         border-collapse: collapse;
-        margin: 8px 0 22px;
-        font-size: 0.88rem;
+        font-size: 0.87rem;
+        line-height: 1.5;
       }
 
       th,
       td {
         text-align: left;
-        padding: 9px 12px;
+        padding: 10px 14px;
         border-bottom: 1px solid var(--line);
         vertical-align: top;
-        color: var(--muted);
+        color: var(--ink-soft);
       }
 
       th {
-        font-size: 0.68rem;
+        font-family: var(--sans);
+        font-size: 0.64rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--soft);
-        border-bottom: 2px solid var(--line);
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        background: var(--inset);
+        border-bottom: 1px solid var(--line);
       }
 
-      tbody tr:nth-child(even) {
-        background: color-mix(in srgb, var(--surface) 70%, transparent);
+      tr:last-child td {
+        border-bottom: 0;
       }
 
       td:first-child {
         color: var(--ink);
-        font-weight: 600;
+        font-weight: 700;
       }
 
-      .yes {
-        color: var(--brand);
+      .no {
+        color: var(--sage);
         font-weight: 700;
       }
 
       footer {
-        margin-top: 56px;
-        padding-top: 20px;
+        margin-top: 58px;
+        padding-top: 22px;
         border-top: 1px solid var(--line);
         font-size: 0.8rem;
-        color: var(--soft);
+        color: var(--muted);
       }
 
       .backtop {
@@ -239,38 +320,60 @@
         font-size: 0.8rem;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0c1013;
-          --surface: #141a1e;
-          --surface-2: #1b2328;
-          --line: #29343b;
-          --ink: #f2f3ef;
-          --muted: #b3b9b8;
-          --soft: #858d8e;
-          --brand: #6fb3d2;
+      @media (max-width: 520px) {
+        .wrap {
+          padding: 0 18px 72px;
         }
 
-        .callout {
-          background: #16506b;
-          color: #fff;
+        .mark svg {
+          width: 36px;
+          height: 36px;
+        }
+
+        .mark-name {
+          font-size: 1.22rem;
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #17140f;
+          --raised: #211d17;
+          --inset: #2a251e;
+          --ink: #f3eee3;
+          --ink-soft: #d2c9b9;
+          --muted: #a59b8b;
+          --line: #3a3329;
+          --accent: #e0836b;
+          --sage: #93b39a;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
         }
       }
 
       @media print {
         body {
           background: #fff;
-        }
-        .callout {
-          background: #eee;
           color: #000;
         }
-        .callout p,
-        .callout strong {
-          color: #000;
+
+        .meta,
+        .callout,
+        .table-scroll {
+          background: #fff;
+          border-color: #bbb;
         }
+
         h2 {
           page-break-after: avoid;
+        }
+
+        .backtop {
+          display: none;
         }
       }
     </style>
@@ -279,19 +382,24 @@
     <div class="wrap">
       <header class="top">
         <div class="mark">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="40" height="40" rx="9" fill="#1C5876" />
-            <path d="M8 15.5 20 10l12 5.5-12 5.5-12-5.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" />
-            <path d="M12.5 18.6v6.1c2.2 1.7 4.8 2.6 7.5 2.6s5.3-.9 7.5-2.6v-6.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M32 15.5v6.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="20" cy="15.5" r="1.6" fill="#F2C14E" />
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#1F1B16" />
+            <rect x="21" y="12" width="6" height="14" rx="3" stroke="#FFF9EE" stroke-width="2" />
+            <path d="M16 23.5a8 8 0 0 0 16 0M24 31.5V36M19.5 36h9" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round" />
+            <circle cx="36" cy="12" r="3" fill="#B4462F" />
           </svg>
-          Nasira's English Tutor
+          <span class="mark-text">
+            <span class="eyebrow">Spoken English · Privacy</span>
+            <span class="mark-name">Nasira's English Tutor</span>
+          </span>
         </div>
       </header>
 
-      <p class="kicker" style="margin-top: 40px">Privacy policy</p>
-      <h1>Your notes and chats stay on your device.</h1>
+      <h1>Your practice conversation is not kept or sold.</h1>
+      <p class="lede">
+        Nasira listens when you tap Speak, answers with the help of a third-party AI service, and reads her reply
+        aloud with your phone's text-to-speech. Here is exactly what leaves your phone and what stays on it.
+      </p>
 
       <div class="meta">
         <div><b>App</b> Nasira's English Tutor</div>
@@ -303,395 +411,358 @@
       </div>
 
       <div class="callout">
-        <p>
-          Nasira's English Tutor keeps your notes, to-dos, journal, chats, memories and settings
-          <strong>on your own phone</strong>. There is no account, no sign-up and no server operated by the developer.
-          We never receive your data and cannot see it.
-        </p>
-        <p>
-          The app contains <strong>no advertising, no analytics, no tracking and no automatic crash reporting</strong>.
-          AI answers are generated on your device. The internet is used only for optional features you choose —
-          model downloads, web search, your own Edge server, or apps you open yourself.
-        </p>
+        <p class="kicker">The short version</p>
+        <ul>
+          <li>
+            <strong>Your conversation is not saved.</strong> Messages live only in the app's memory on the screen.
+            Closing or restarting the app, or tapping <strong>Start over</strong>, clears them.
+          </li>
+          <li>
+            <strong>No account, no sign-up, no ads, no analytics and no tracking.</strong> The developer runs no server
+            and receives no copy of your conversations.
+          </li>
+          <li>
+            <strong>To answer you, the app sends your message and recent turns to a third-party AI service over
+            HTTPS.</strong> These are free, publicly accessible AI gateways with no login. Do not share sensitive
+            personal information while practising.
+          </li>
+          <li>
+            <strong>Speech recognition and read-aloud use the services built into your phone</strong> (for example,
+            Google Speech Services and Google Text-to-Speech). Depending on your device and its settings, they may
+            process your voice or text on the device or on their own servers under their own privacy policies.
+          </li>
+          <li>
+            <strong>If the AI service cannot be reached</strong> (for example, no internet), the app answers with a
+            small built-in offline grammar helper and sends nothing.
+          </li>
+        </ul>
       </div>
 
-      <h2 id="who">1. Who we are</h2>
-      <p>
-        Nasira's English Tutor is an independent Android app developed by Huzail Imran. The developer does not operate
-        any backend service for the app and does not collect personal data from it.
-      </p>
-      <p>
-        If you have a privacy question or request, contact
-        <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a>.
-      </p>
+      <main>
+        <h2 id="who">1. Who we are</h2>
+        <p>
+          Nasira's English Tutor is an independent Android app developed by Huzail Imran. The developer does not
+          operate any backend service for the app and does not collect personal data from it.
+        </p>
+        <p>
+          If you have a privacy question or request, contact
+          <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a>.
+        </p>
 
-      <h2 id="stored">2. What the app stores, and where</h2>
-      <p>
-        Everything the app saves is stored in the app's <strong>private storage on your own device</strong> (Android
-        app-private storage). It is not backed up to the developer or transmitted anywhere by the app unless you
-        explicitly enable one of the optional network features described below.
-      </p>
+        <h2 id="stored">2. What the app stores, and where</h2>
+        <p>
+          The app does <strong>not</strong> save your conversations or any other personal content to storage.
+        </p>
+        <ul>
+          <li>
+            <strong>In memory only:</strong> the messages on the practice screen (what you said or typed and Nasira's
+            replies) are held in the app's working memory while the screen is open. They are cleared when you tap
+            <strong>Start over</strong>, when you leave the app, or when Android closes the app. They are not written
+            to the app's storage, are not backed up, and are not synced.
+          </li>
+          <li><strong>Settings:</strong> the app does not ask you to configure any settings or API keys, and saves none.</li>
+          <li>
+            <strong>Android backup:</strong> cloud backup and device-to-device transfer are disabled for the app's
+            data (<code>allowBackup="false"</code>).
+          </li>
+          <li>
+            <strong>Crash logs and Android logs:</strong> standard Android system logs may be kept by your phone and
+            are governed by your device's settings and Google's policies. The app has no crash-reporting SDK.
+          </li>
+        </ul>
 
-      <h3>Your content (you create or capture this)</h3>
-      <ul>
-        <li>Notes, ideas, to-do lists, journal entries, reminders and daily pages</li>
-        <li>Chat conversations, voice conversation turns and answers</li>
-        <li>
-          Photos, documents, video frames or other files you choose to show the assistant, plus small image copies
-          kept in the app's files for chat history
-        </li>
-        <li>Events and calendar details you ask the app to read or create</li>
-        <li>"What Nasira's English Tutor knows": facts and conversation summaries learned on the phone</li>
-        <li>Search queries, search results and which pages were read</li>
-      </ul>
+        <h2 id="not-collected">3. What we do not collect</h2>
+        <ul>
+          <li><strong>No account or login.</strong> We never ask for your name, email address or phone number.</li>
+          <li><strong>No developer server.</strong> Your messages, voice and replies are not sent to the developer.</li>
+          <li><strong>No saved history.</strong> The app keeps no notes, chat history, journal or profile.</li>
+          <li><strong>No analytics or telemetry.</strong> No usage events, screens, sessions or identifiers are reported.</li>
+          <li><strong>No advertising.</strong> No ad SDK, and no advertising identifier (GAID) is read.</li>
+          <li><strong>No automatic crash reporting.</strong></li>
+          <li><strong>No location, contacts, camera, calendar, files or storage access.</strong></li>
+          <li><strong>No third-party trackers, pixels or social SDKs.</strong></li>
+        </ul>
 
-      <h3>App records and settings</h3>
-      <ul>
-        <li>Action history and undo information</li>
-        <li>
-          A local network log: the time, host, URL (with API keys blanked), a short label, any content sent such as
-          search words or a file name, bytes received, and whether the request succeeded
-        </li>
-        <li>App settings, preferences, lock choices and voice choices</li>
-        <li>Crash reports written to the app's private storage if the app closes unexpectedly</li>
-        <li>Optional server address and API keys you save, such as a gateway key or a search provider key</li>
-      </ul>
+        <h2 id="permissions">4. Permissions the app requests</h2>
+        <p>The app asks only for what it needs, and only when it needs it.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Permission</th><th>Why it is used</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td>To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply.</td>
+              </tr>
+              <tr>
+                <td><code>RECORD_AUDIO</code></td>
+                <td>
+                  Only when you tap <strong>Speak</strong>, so the phone's speech recognition service can turn your
+                  spoken English into text. You can refuse it and still type all messages.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The app does not request camera, contacts, location, calendar, notification, storage or biometric permissions.</p>
 
-      <h3>Calendar, contacts and alarms</h3>
-      <ul>
-        <li>
-          Calendar events created by the app are written to the app's own <strong>on-phone calendar</strong> by default
-          unless you choose another calendar. If you choose another calendar, that calendar app or account provider
-          handles the event under its own policy.
-        </li>
-        <li>
-          Contacts access is optional and used on the phone only to warn you before a search query includes a
-          contact's name. You can refuse contacts permission and keep using the app.
-        </li>
-        <li>
-          Alarm and Do Not Disturb permissions are used only when you ask the assistant to set an alarm or change
-          sound/Do Not Disturb settings.
-        </li>
-      </ul>
+        <h2 id="internet">5. When the app uses the internet</h2>
 
-      <p>
-        <strong>Where it lives:</strong> in the app's sandboxed storage on your phone. Other apps cannot read it.
-        Android cloud backup and device-to-device transfer are disabled for the app's data. Uninstalling the app
-        removes its private storage. You can erase everything inside the app with
-        <strong>Settings → Privacy → Delete everything</strong>.
-      </p>
+        <h3>5.1 AI tutor replies</h3>
+        <p>
+          When you tap <strong>Send</strong>, press the keyboard's send key, tap a suggestion chip, or finish a spoken
+          message, the app sends a request over <strong>HTTPS</strong> to one AI chat service. The request contains:
+        </p>
+        <ul>
+          <li>a fixed tutor instruction (to reply briefly, gently correct mistakes and keep the conversation going);</li>
+          <li>the text of your new message (typed by you, or produced from your speech by the phone's speech recognition service);</li>
+          <li>up to the last ten turns of the current on-screen conversation, as context;</li>
+          <li>standard technical request data such as your IP address, app version and device network details.</li>
+        </ul>
+        <p>
+          The app tries these three services <strong>in order</strong> and stops at the first one that answers:
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Service</th><th>Endpoint</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>free.ai</td><td><code>api.free.ai</code></td></tr>
+              <tr><td>2</td><td>Kilo AI Gateway</td><td><code>ai-gateway.kilo.ai</code></td></tr>
+              <tr><td>3</td><td>flm.stonech.at</td><td><code>flm.stonech.at</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          No login or API key is used, and the developer does not receive a copy of the request or the reply. These
+          services are independent third parties; their own terms and privacy policies apply to what they receive, how
+          long they keep it and where they process it. Because the same message may be tried with the next service if
+          an earlier one fails, it may reach more than one of them.
+        </p>
 
-      <h2 id="not-collected">3. What we do not collect</h2>
-      <ul>
-        <li><strong>No account or login.</strong> We never ask for your name, email or phone number.</li>
-        <li><strong>No developer server.</strong> Your notes, chats, memories, photos and voice are not uploaded to us.</li>
-        <li><strong>No analytics or telemetry.</strong> No usage events, screens, sessions or identifiers are reported.</li>
-        <li><strong>No advertising.</strong> No ad SDK, and no advertising identifier (GAID) is read.</li>
-        <li><strong>No automatic crash reporting.</strong> Crash reports stay on your phone and leave only if you tap Copy or Share.</li>
-        <li><strong>No location access.</strong></li>
-        <li><strong>No contacts upload.</strong> Contacts are read only on the phone when you allow it, to warn about search queries.</li>
-        <li>
-          <strong>No hidden sync.</strong> Tool actions that write to another app (calendar, alarm, share target) are
-          confirmed by you and belong to that app.
-        </li>
-        <li><strong>No third-party trackers, pixels or social SDKs.</strong></li>
-      </ul>
+        <h3>5.2 Offline fallback</h3>
+        <p>
+          If no AI service can be reached, the app replies using a small built-in grammar helper. In that case nothing
+          is sent over the internet for that message.
+        </p>
 
-      <h2 id="permissions">4. Permissions the app may request</h2>
-      <p>
-        The app asks for a permission only when a feature needs it. You can deny optional permissions and keep using
-        the rest of the app.
-      </p>
-      <table>
-        <thead>
-          <tr><th>Permission</th><th>Why it is used</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>INTERNET</code></td>
-            <td>Only for optional network features: model downloads, web search and page reading, and your own server in Edge mode.</td>
-          </tr>
-          <tr>
-            <td><code>RECORD_AUDIO</code></td>
-            <td>Voice capture, Talk and speech recognition. Audio is processed on the phone by default; in Edge mode it goes to your own server.</td>
-          </tr>
-          <tr>
-            <td><code>CAMERA</code></td>
-            <td>The "Ask about this" viewfinder, photo/video capture and document scanning. Processed on the phone by default; in Edge mode it goes to your own server.</td>
-          </tr>
-          <tr>
-            <td><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
-            <td>To read your calendar when you ask about your schedule, or add/move events you request.</td>
-          </tr>
-          <tr>
-            <td><code>READ_CONTACTS</code></td>
-            <td>Optional. Used on the phone only to check search queries for contact names before anything is sent.</td>
-          </tr>
-          <tr>
-            <td><code>POST_NOTIFICATIONS</code></td>
-            <td>Reminders, answers running in the background and download notices.</td>
-          </tr>
-          <tr>
-            <td><code>USE_BIOMETRIC</code></td>
-            <td>Optional app or journal lock through Android's biometric prompt. The app never receives your fingerprint or face data.</td>
-          </tr>
-          <tr>
-            <td><code>USE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code></td>
-            <td>To deliver reminders at the requested time and restore them after a restart.</td>
-          </tr>
-          <tr>
-            <td><code>SET_ALARM</code>, <code>ACCESS_NOTIFICATION_POLICY</code></td>
-            <td>Only when you ask the assistant to set an alarm or turn Do Not Disturb on or off.</td>
-          </tr>
-          <tr>
-            <td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
-            <td>To keep model downloads and a requested answer running while the app is in the background.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        Photos and documents are picked through Android's system picker, so the app asks for no storage permission.
-        Tapping a link or sharing content hands it to another app or browser that you choose; that app's privacy
-        policy applies.
-      </p>
+        <h3>5.3 Speech recognition and read-aloud</h3>
+        <ul>
+          <li>
+            <strong>Listening:</strong> when you tap <strong>Speak</strong>, the app asks Android's speech recognition
+            service, usually <strong>Google Speech Services</strong> (<code>com.google.android.tts</code> on many
+            devices) or the recognition service chosen in your phone's settings, to transcribe your speech. Depending
+            on your device, language pack and settings, that service may recognise speech on the device or send audio
+            to the provider's servers. The app itself receives only the recognised text and a volume level for the
+            waveform.
+          </li>
+          <li>
+            <strong>Read-aloud:</strong> replies are spoken by your phone's <strong>text-to-speech engine</strong>
+            (usually Google Text-to-Speech or the engine selected in your phone's settings). The reply text is handed
+            to that engine to be spoken. The app does not record your voice, store audio, or keep the recognised text
+            after the conversation is cleared.
+          </li>
+        </ul>
+        <p>
+          Those services are provided by your phone's platform or the provider selected in system settings, not by the
+          developer, and their own privacy policies govern them.
+        </p>
 
-      <h2 id="internet">5. When the app uses the internet</h2>
-      <p>
-        All AI features are designed to work <strong>on your device</strong> after model files are downloaded. Network
-        use is limited to the optional features below. Each is controlled in Settings, and
-        <strong>Settings → Privacy → Offline</strong> turns all network use off.
-      </p>
+        <h3>5.4 No other network use</h3>
+        <p>
+          The app has no update check, no analytics upload, no ads and no remote configuration. It refuses unencrypted
+          HTTP traffic.
+        </p>
 
-      <h3>5.1 Model downloads</h3>
-      <p>
-        When you tap <strong>Download</strong> in Settings → Models, the app downloads pinned LiteRT model and
-        tokenizer files from <strong>Hugging Face</strong> (<code>huggingface.co</code> and its download CDN). The
-        request includes standard connection information such as your IP address and technical device/network details,
-        which Hugging Face handles under its own privacy policy. No personal content, notes or chats are sent.
-        Downloads run on Wi-Fi only by default and start only when you tap Download or resume. You can import model
-        files manually instead for a fully offline setup.
-      </p>
+        <h2 id="sharing">6. Sharing and other apps</h2>
+        <p>
+          The app does not share data with the developer or with any other app. It does not have share, export or
+          social features. It only opens the Android system microphone permission prompt on first use and hands
+          speech/text to the phone's speech and text-to-speech services as described above.
+        </p>
 
-      <h3>5.2 Web search and reading pages</h3>
-      <p>
-        Search is <strong>off or asks first by default</strong>. It goes to a provider you configure in
-        Settings → Web search:
-      </p>
-      <ul>
-        <li><strong>Wikipedia</strong> (off until you turn it on);</li>
-        <li><strong>Brave Search</strong> or <strong>Mojeek</strong> using an API key you provide and keep on the phone; or</li>
-        <li><strong>your own SearXNG</strong> instance, which you control.</li>
-      </ul>
-      <p>
-        Before a query is sent, the app checks on the phone whether it contains personal words such as contact names,
-        phone numbers, email addresses, street addresses or postcodes, and shows what will be sent with an option to
-        edit or remove names. When you allow a search, the search words are sent to your chosen provider. The app may
-        then fetch the top result pages from the websites that published them so it can answer from those pages.
-        Those providers and websites receive your query and standard request information such as your IP address, and
-        they handle it under their own privacy policies. Search sources open in your browser only when you tap them.
-      </p>
+        <h2 id="deletion">7. Data retention and deletion</h2>
+        <p>The developer holds no data about you, so there is nothing for the developer to retain or delete.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Where it lives</th><th>How it is removed</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Current conversation on screen</td>
+                <td>App memory only</td>
+                <td>Tap <strong>Start over</strong>, leave the app, close it, or restart the phone</td>
+              </tr>
+              <tr>
+                <td>Recognised speech text</td>
+                <td>App memory only, after the speech service returns it</td>
+                <td>Same as above</td>
+              </tr>
+              <tr>
+                <td>Voice audio</td>
+                <td>Handled by your phone's speech recognition service; the app does not receive or store it</td>
+                <td>Controlled by that service and your device settings</td>
+              </tr>
+              <tr>
+                <td>Reply text sent to the text-to-speech engine</td>
+                <td>Handed to the speech engine to be spoken; not stored by the app</td>
+                <td>Controlled by that engine</td>
+              </tr>
+              <tr>
+                <td>Requests to AI services</td>
+                <td>Received by the third-party service that answered (or was attempted)</td>
+                <td>Governed by that service's own privacy policy</td>
+              </tr>
+              <tr>
+                <td>App installation and Android system logs</td>
+                <td>Your phone</td>
+                <td>Uninstall the app; clear or reset system logs in Android</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Uninstalling the app removes the app and everything it kept in memory or in its private storage.
+        </p>
 
-      <h3>5.3 Edge mode — your own server (optional, off by default)</h3>
-      <p>
-        In Settings → <strong>Your server</strong>, you can point the app at a compatible server that
-        <strong>you</strong> run on your own computer, home network or Tailscale tailnet. If you enable it, requests
-        that would otherwise run on the phone — such as chats, prompts and tool actions, notes or snippets needed to
-        answer, photos, documents, voice/Talk turns and read-aloud text — are sent to that server for processing. The
-        app sends them directly from your phone to the address you configured; the developer does not operate that
-        server and never receives a copy.
-      </p>
-      <p>
-        The server address and gateway key are stored on your phone; the key is kept encrypted with Android's keystore.
-        A plain local-network address is not encrypted, so the app warns you and recommends a tailnet address or HTTPS.
-        The operator of the server (you) is responsible for how it stores and processes those requests.
-      </p>
+        <h2 id="security">8. Security</h2>
+        <ul>
+          <li>All requests from the app to AI services use <strong>HTTPS / TLS</strong>. The app does not permit cleartext (unencrypted) network traffic.</li>
+          <li>The app keeps your conversation only in memory and stores no files or API keys.</li>
+          <li>
+            No app and no network is perfectly secure. Please do not say or type passwords, payment details, identity
+            numbers, health details or other sensitive personal information while practising. Remember that speech
+            recognition can make mistakes, and that replies are generated by AI and may be wrong.
+          </li>
+        </ul>
 
-      <h3>5.4 Network log</h3>
-      <p>
-        The app keeps a <strong>local log</strong> of every network request it makes, shown in
-        <strong>Settings → Privacy</strong>. Entries include the time, host, full URL with API keys blanked, a short
-        label, content sent beyond the address (for example search words or a file name), bytes received and whether
-        the request succeeded, including failed or interrupted requests. You can review, export or delete this log
-        inside the app.
-      </p>
+        <h2 id="children">9. Children's privacy</h2>
+        <p>
+          Nasira's English Tutor is a general-audience English practice app and is not directed at children under 13
+          (or the minimum age required in your country). The developer does not knowingly collect information from
+          anyone, of any age. Because the app sends messages to third-party AI services and uses the device's speech
+          services, children should use it only with a parent or guardian's permission and supervision, and those
+          third-party services' own age terms apply.
+        </p>
 
-      <h2 id="sharing">6. Sharing, export and other apps</h2>
-      <p>The developer receives nothing when you use these features:</p>
-      <ul>
-        <li>
-          <strong>Export all</strong> creates a ZIP file with your notes, ideas, journal, to-dos, chats and a JSON copy
-          of the app's data, saved to a location you choose. Models, pictures and settings are not included.
-        </li>
-        <li>
-          <strong>Share</strong> or <strong>Copy</strong> sends the selected item — such as a note, crash report or
-          network log — to the app or destination you choose through Android's share sheet.
-        </li>
-        <li>
-          <strong>Tool actions</strong> can open a link, map, dialer, message compose screen, calendar or other app
-          after you confirm. Some of those apps may sync with your accounts (for example, choosing a Google calendar
-          or contacts), under their own policies.
-        </li>
-        <li>
-          <strong>Reminders, widgets, notifications and the Quick Settings tile</strong> show your content on your
-          device; they do not send it to us.
-        </li>
-      </ul>
+        <h2 id="rights">10. Your rights</h2>
+        <p>
+          Privacy laws such as the GDPR and CCPA give you rights to access, correct, export and delete personal data.
+          Because the developer does not collect or hold any of your data, there is nothing for the developer to look
+          up or erase, and you control everything directly:
+        </p>
+        <ul>
+          <li><strong>Clear the conversation:</strong> tap <strong>Start over</strong> inside the app, or close the app.</li>
+          <li><strong>Stop internet use:</strong> turn on airplane mode or disconnect from the internet; the app will use its built-in fallback instead.</li>
+          <li><strong>Stop microphone use:</strong> deny the microphone permission, or type your messages instead.</li>
+          <li><strong>Remove the app:</strong> uninstall Nasira's English Tutor from Android settings.</li>
+          <li><strong>Requests to third parties:</strong> contact the relevant AI or speech service directly about data it processed under its own policy.</li>
+        </ul>
+        <p>
+          If you believe your data has somehow reached the developer, contact
+          <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a> and we will investigate.
+        </p>
 
-      <h2 id="deletion">7. Data retention and deletion</h2>
-      <p>We retain no data about you because we never receive it. On your device, data stays until you delete it:</p>
-      <ul>
-        <li>Delete individual notes, chats, memories or other items in the app.</li>
-        <li>Use <strong>Settings → Privacy → Clear chats</strong> to remove chat history and stored chat pictures.</li>
-        <li>
-          Use <strong>Settings → Privacy → Delete everything</strong> to erase notes, journal, to-dos, chats,
-          reminders, searches, the network log, action history, pictures, the queue, the app's own calendar and
-          settings. You can also choose to delete downloaded models.
-        </li>
-        <li>Uninstalling the app removes its private storage.</li>
-      </ul>
-      <p>
-        Deletion on the device is immediate. There is no server-side copy held by the developer. Export first if you
-        want to keep a copy.
-      </p>
+        <h2 id="transfers">11. International transfers</h2>
+        <p>
+          The developer does not collect or transfer your data. When you send a message, the third-party AI service
+          and your phone's speech recognition or text-to-speech provider may process data on servers in the United
+          States or other countries under their own privacy policies.
+        </p>
 
-      <h2 id="security">8. Security</h2>
-      <p>
-        Your data is protected by Android's app sandbox, which prevents other apps from reading the app's private
-        storage. Modern Android devices encrypt storage at rest and protect it with your screen lock. The app offers
-        an optional biometric lock for the whole app or for the journal only, using Android's biometric prompt.
-      </p>
-      <p>
-        Your own API keys (such as a gateway key) are kept encrypted with Android's keystore. No system is completely
-        secure: keep your device screen lock enabled, use a tailnet or HTTPS when connecting to your own server, and
-        keep Android and the app updated. Because nothing is transmitted to the developer, there is no developer-side
-        database that could be breached.
-      </p>
+        <h2 id="third-parties">12. Third-party services</h2>
+        <p>
+          The app bundles no third-party analytics, advertising or crash-reporting SDKs. These external services are
+          involved only as you use the app's features:
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>When it is contacted</th><th>What it receives</th><th>Governed by</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>free.ai (<code>api.free.ai</code>)</td>
+                <td>When you send a message, first attempt</td>
+                <td>Tutor instruction, current conversation turns, IP address and technical request data</td>
+                <td>free.ai's privacy policy</td>
+              </tr>
+              <tr>
+                <td>Kilo AI Gateway (<code>ai-gateway.kilo.ai</code>)</td>
+                <td>If free.ai fails, second attempt</td>
+                <td>Same as above</td>
+                <td>Kilo's privacy policy</td>
+              </tr>
+              <tr>
+                <td>flm.stonech.at</td>
+                <td>If the first two fail, third attempt</td>
+                <td>Same as above</td>
+                <td>flm.stonech.at's privacy policy</td>
+              </tr>
+              <tr>
+                <td>Speech recognition service on your phone (usually Google Speech Services)</td>
+                <td>When you tap <strong>Speak</strong></td>
+                <td>Your voice audio and language setting, processed per the service</td>
+                <td>The provider's privacy policy (for Google, Google's privacy policy)</td>
+              </tr>
+              <tr>
+                <td>Text-to-speech engine on your phone (usually Google Text-to-Speech)</td>
+                <td>When Nasira reads a reply aloud</td>
+                <td>The reply text and language setting</td>
+                <td>The provider's privacy policy</td>
+              </tr>
+              <tr>
+                <td>Google Play</td>
+                <td>App installation and updates</td>
+                <td>Standard store data</td>
+                <td>Google's privacy policy</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-      <h2 id="children">9. Children's privacy</h2>
-      <p>
-        Nasira's English Tutor is a general-purpose study, notebook and assistant app intended for a general audience
-        and is not directed at children under 13 (or the minimum age required in your country). The developer does not
-        knowingly collect information from anyone, of any age. Because the app does not send personal data to the
-        developer, we hold no children's data to delete.
-      </p>
+        <h2 id="changes">13. Changes to this policy</h2>
+        <p>
+          If this policy changes, the updated version will be published at
+          <a href="https://huzailimran6688-afk.github.io/nasiras-english-tutor-privacy/">https://huzailimran6688-afk.github.io/nasiras-english-tutor-privacy/</a>
+          with a new <strong>Last updated</strong> date. Material changes will be noted in the app's release notes or
+          store listing. Continued use of the app after an update means you accept the revised policy.
+        </p>
 
-      <h2 id="rights">10. Your rights</h2>
-      <p>
-        Privacy laws such as the GDPR and CCPA give you rights to access, correct, export and delete your personal
-        data. Because the developer holds none of your data, you exercise these rights directly on your device:
-      </p>
-      <ul>
-        <li>
-          <strong>Access and portability:</strong> use <strong>Settings → Privacy → Export all</strong> for a ZIP copy
-          of your notes, to-dos, journal, chats and app data.
-        </li>
-        <li><strong>Correction:</strong> edit or delete any item inside the app.</li>
-        <li>
-          <strong>Erasure:</strong> delete items individually, use <strong>Settings → Privacy → Delete everything</strong>,
-          or uninstall the app.
-        </li>
-        <li>
-          <strong>Control over network use:</strong> turn on <strong>Offline</strong>, switch search to Off, disable
-          Edge mode, or deny optional permissions.
-        </li>
-      </ul>
-      <p>
-        If you believe your data has somehow reached the developer, contact
-        <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a> and we will investigate.
-      </p>
+        <h2 id="contact">14. Contact</h2>
+        <p>
+          <strong>Huzail Imran</strong><br />
+          Email: <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a>
+        </p>
 
-      <h2 id="transfers">11. International transfers</h2>
-      <p>
-        We do not transfer your data internationally because we do not collect it. If you choose to use web search,
-        model downloads or Edge mode, the providers or servers you chose may process requests in other countries under
-        their own policies.
-      </p>
-
-      <h2 id="third-parties">12. Third-party services</h2>
-      <p>
-        The app bundles no third-party analytics, advertising or crash-reporting services. External services are
-        involved only when you choose a feature:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Service</th><th>When it is contacted</th><th>Governed by</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Hugging Face (<code>huggingface.co</code> and its download CDN)</td>
-            <td>Only when you tap Download for a model</td>
-            <td>Hugging Face's privacy policy</td>
-          </tr>
-          <tr>
-            <td>Wikipedia</td>
-            <td>Only if you turn Wikipedia search on and search</td>
-            <td>Wikimedia's privacy policy</td>
-          </tr>
-          <tr>
-            <td>Brave Search or Mojeek</td>
-            <td>Only if you configure your API key and search</td>
-            <td>That provider's privacy policy</td>
-          </tr>
-          <tr>
-            <td>Your own SearXNG instance</td>
-            <td>Only if you configure it and search</td>
-            <td>You, as its operator</td>
-          </tr>
-          <tr>
-            <td>Websites in search results</td>
-            <td>Only when the app reads result pages for a search you allowed, or you open a source</td>
-            <td>Each website's policy</td>
-          </tr>
-          <tr>
-            <td>Your own Edge server</td>
-            <td>Only if you turn on Edge mode</td>
-            <td>You, as its operator</td>
-          </tr>
-          <tr>
-            <td>Google Play</td>
-            <td>App distribution and updates; optional device backup if you enable it in Android</td>
-            <td>Google's privacy policy</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="changes">13. Changes to this policy</h2>
-      <p>
-        If this policy changes, the updated version will be published in this repository with a new
-        <strong>Last updated</strong> date. Material changes will be noted in the app's release notes. Continued use
-        of the app after an update means you accept the revised policy.
-      </p>
-
-      <h2 id="contact">14. Contact</h2>
-      <p>
-        <strong>Huzail Imran</strong><br />
-        Email: <a href="mailto:huzailimran6688@gmail.com">huzailimran6688@gmail.com</a>
-      </p>
-
-      <h2 id="summary">Summary</h2>
-      <table>
-        <thead>
-          <tr><th>Question</th><th>Answer</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Do you collect personal data?</td><td>No</td></tr>
-          <tr><td>Do you have a server?</td><td>No; Edge mode connects only to a server you run yourself</td></tr>
-          <tr><td>Are there ads?</td><td>No</td></tr>
-          <tr><td>Is there analytics or tracking?</td><td>No</td></tr>
-          <tr><td>Does it work offline?</td><td class="yes">Yes, after models are downloaded or imported</td></tr>
-          <tr><td>What needs internet?</td><td>Optional model downloads, web search/page reading, and your own Edge server</td></tr>
-          <tr><td>Can I delete my data?</td><td>Yes — in the app, or by uninstalling</td></tr>
-          <tr>
-            <td>Do you share data with third parties?</td>
-            <td>Only when you choose an optional feature such as search, model downloads or Edge mode</td>
-          </tr>
-        </tbody>
-      </table>
+        <h2 id="summary">Summary</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Question</th><th>Answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Do you collect personal data?</td><td class="no">No</td></tr>
+              <tr><td>Do you have a server?</td><td>No. Messages go directly from your phone to a third-party AI service over HTTPS</td></tr>
+              <tr><td>Are there ads?</td><td class="no">No</td></tr>
+              <tr><td>Is there analytics or tracking?</td><td class="no">No</td></tr>
+              <tr><td>Is my conversation saved?</td><td class="no">No. It stays in memory on the screen and clears when you tap Start over or leave the app</td></tr>
+              <tr><td>Does it work offline?</td><td>Only the built-in grammar-helper fallback; normal AI replies need an internet connection</td></tr>
+              <tr><td>What needs internet?</td><td>AI replies. Speech recognition may also need internet depending on your phone's service</td></tr>
+              <tr><td>Can I delete my data?</td><td>Yes — tap Start over, close the app, or uninstall it</td></tr>
+              <tr><td>Do you share data with third parties?</td><td>Only as needed to answer: the message and recent turns go to an AI service, and speech/text go to your phone's speech services</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
 
       <footer>
         Nasira's English Tutor · <code>com.lfmpixel.lfm</code> · Policy last updated 23 December 2026
         <br />
-        <a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+        <a class="backtop" href="#top">Back to top ↑</a>
       </footer>
     </div>
   </body>

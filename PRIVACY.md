@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Nasira's English Tutor** — an on-device AI study and notebook app for Android
+**Nasira's English Tutor** — a spoken English practice app for Android
 
 - **App name:** Nasira's English Tutor
 - **Package name:** `com.lfmpixel.lfm`
@@ -13,18 +13,13 @@
 
 ## The short version
 
-Nasira's English Tutor keeps your notes, to-dos, journal, chats, memories and settings **on your own phone**. There is no account, no sign-up and no server operated by the developer. We never receive your data and cannot see it.
+Nasira's English Tutor is a conversation partner for practising everyday English. You **talk** (tap Speak) or **type** a message in English. Nasira answers in text, corrects you gently, and reads her reply aloud.
 
-The app contains **no advertising, no analytics, no tracking and no automatic crash reporting**. AI answers are generated on your device by models stored on the phone.
-
-The app uses the internet **only when you choose to use an optional feature**:
-
-- downloading AI model files from Hugging Face;
-- web search and reading pages you searched for, using a provider you choose;
-- sending requests to your own server, if you turn on Edge mode;
-- opening a link, map, share target or other app that you tap.
-
-You can turn all network use off at any time with **Settings → Privacy → Offline**.
+- **Your conversation is not saved.** Messages live only in the app's memory on this screen. Closing or restarting the app, or tapping **Start over**, clears them.
+- **No account, no sign-up, no ads, no analytics and no tracking.** The developer runs no server and receives no copy of your conversations.
+- **To answer you, the app sends your message and recent conversation turns to a third-party AI service over an encrypted HTTPS connection.** These are free, publicly accessible AI gateways with no login. Do not share sensitive personal information while practising.
+- **Speech recognition and read-aloud use the services built into your phone** (for example, Google Speech Services and Google Text-to-Speech). Depending on your device and its settings, those services may process your voice or text on the device or on their own servers under their own privacy policies.
+- **If the AI service cannot be reached** (for example, no internet), the app answers with a small built-in offline grammar helper and sends nothing.
 
 ---
 
@@ -38,146 +33,125 @@ If you have a privacy question or request, contact **huzailimran6688@gmail.com**
 
 ## 2. What the app stores, and where
 
-Everything the app saves is stored in the app's **private storage on your own device** (Android app-private storage). It is not backed up to the developer or transmitted anywhere by the app unless you explicitly enable one of the optional network features described below.
+The app does **not** save your conversations or any other personal content to storage.
 
-**Your content (you create or capture this):**
-
-- Notes, ideas, to-do lists, journal entries, reminders and daily pages
-- Chat conversations, voice conversation turns and answers
-- Photos, documents, video frames or other files you choose to show the assistant, plus small image copies kept in the app's files for chat history
-- Events and calendar details you ask the app to read or create
-- "What Nasira's English Tutor knows": facts and conversation summaries learned on the phone
-- Search queries, search results and which pages were read
-
-**App records and settings:**
-
-- Action history and undo information
-- A local network log: the time, host, URL (with API keys blanked), a short label, any content sent such as search words or a file name, bytes received, and whether the request succeeded
-- App settings, preferences, lock choices and voice choices
-- Crash reports written to the app's private storage if the app closes unexpectedly
-- Optional server address and API keys you save, such as a gateway key or a search provider key
-
-**Calendar, contacts and alarms:**
-
-- Calendar events created by the app are written to the app's own **on-phone calendar** by default unless you choose another calendar. If you choose another calendar, that calendar app or account provider handles the event under its own policy.
-- Contacts access is optional and used on the phone only to warn you before a search query includes a contact's name. You can refuse contacts permission and keep using the app.
-- Alarm and Do Not Disturb permissions are used only when you ask the assistant to set an alarm or change sound/Do Not Disturb settings.
-
-**Where it lives:** in the app's sandboxed storage on your phone. Other apps cannot read it. Android cloud backup and device-to-device transfer are disabled for the app's data. Uninstalling the app removes its private storage. You can erase everything inside the app with **Settings → Privacy → Delete everything**.
+- **In memory only:** the messages on the practice screen (what you said or typed and Nasira's replies) are held in the app's working memory while the screen is open. They are cleared when you tap **Start over**, when you leave the app, or when Android closes the app. They are not written to the app's storage, are not backed up, and are not synced.
+- **Settings:** the app does not ask you to configure any settings or API keys, and saves none.
+- **Android backup:** cloud backup and device-to-device transfer are disabled for the app's data (`allowBackup="false"`).
+- **Crash logs and Android logs:** standard Android system logs may be kept by your phone and are governed by your device's settings and Google's policies. The app has no crash-reporting SDK.
 
 ---
 
 ## 3. What we do not collect
 
-- **No account or login.** We never ask for your name, email or phone number.
-- **No developer server.** Your notes, chats, memories, photos and voice are not uploaded to us.
+- **No account or login.** We never ask for your name, email address or phone number.
+- **No developer server.** Your messages, voice and replies are not sent to the developer.
+- **No saved history.** The app keeps no notes, chat history, journal or profile.
 - **No analytics or telemetry.** No usage events, screens, sessions or identifiers are reported.
 - **No advertising.** No ad SDK, and no advertising identifier (GAID) is read.
-- **No automatic crash reporting.** Crash reports stay on your phone and leave only if you tap Copy or Share.
-- **No location access.**
-- **No contacts upload.** Contacts are read only on the phone when you allow it, to warn about search queries.
-- **No hidden sync.** Tool actions that write to another app (calendar, alarm, share target) are confirmed by you and belong to that app.
+- **No automatic crash reporting.**
+- **No location, contacts, camera, calendar, files or storage access.**
 - **No third-party trackers, pixels or social SDKs.**
 
 ---
 
-## 4. Permissions the app may request
+## 4. Permissions the app requests
 
-The app asks for a permission only when a feature needs it. You can deny optional permissions and keep using the rest of the app.
+The app asks only for what it needs, and only when it needs it.
 
 | Permission | Why it is used |
 |---|---|
-| `INTERNET` | Only for optional network features: model downloads, web search and page reading, and your own server in Edge mode. |
-| `RECORD_AUDIO` | Voice capture, Talk and speech recognition. Audio is processed on the phone by default; in Edge mode it goes to your own server. |
-| `CAMERA` | The "Ask about this" viewfinder, photo/video capture and document scanning. Processed on the phone by default; in Edge mode it goes to your own server. |
-| `READ_CALENDAR`, `WRITE_CALENDAR` | To read your calendar when you ask about your schedule, or add/move events you request. |
-| `READ_CONTACTS` | Optional. Used on the phone only to check search queries for contact names before anything is sent. |
-| `POST_NOTIFICATIONS` | Reminders, answers running in the background and download notices. |
-| `USE_BIOMETRIC` | Optional app or journal lock through Android's biometric prompt. The app never receives your fingerprint or face data. |
-| `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED` | To deliver reminders at the requested time and restore them after a restart. |
-| `SET_ALARM`, `ACCESS_NOTIFICATION_POLICY` | Only when you ask the assistant to set an alarm or turn Do Not Disturb on or off. |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `FOREGROUND_SERVICE_SPECIAL_USE` | To keep model downloads and a requested answer running while the app is in the background. |
+| `INTERNET` | To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply. |
+| `RECORD_AUDIO` | Only when you tap **Speak**, so the phone's speech recognition service can turn your spoken English into text. You can refuse it and still type all messages. |
 
-Photos and documents are picked through Android's system picker, so the app asks for no storage permission. Tapping a link or sharing content hands it to another app or browser that you choose; that app's privacy policy applies.
+The app does not request camera, contacts, location, calendar, notification, storage or biometric permissions.
 
 ---
 
 ## 5. When the app uses the internet
 
-All AI features are designed to work **on your device** after model files are downloaded. Network use is limited to the optional features below. Each is controlled in Settings, and **Settings → Privacy → Offline** turns all network use off.
+### 5.1 AI tutor replies
 
-### 5.1 Model downloads
+When you tap **Send**, press the keyboard's send key, tap a suggestion chip, or finish a spoken message, the app sends a request over **HTTPS** to one AI chat service. The request contains:
 
-When you tap **Download** in Settings → Models, the app downloads pinned LiteRT model and tokenizer files from **Hugging Face** (`huggingface.co` and its download CDN). The request includes standard connection information such as your IP address and technical device/network details, which Hugging Face handles under its own privacy policy. No personal content, notes or chats are sent. Downloads run on Wi-Fi only by default and start only when you tap Download or resume. You can import model files manually instead for a fully offline setup.
+- a fixed tutor instruction (to reply briefly, gently correct mistakes and keep the conversation going);
+- the text of your new message (typed by you, or produced from your speech by the phone's speech recognition service);
+- up to the last ten turns of the current on-screen conversation, as context;
+- standard technical request data such as your IP address, app version and device network details.
 
-### 5.2 Web search and reading pages
+The app tries these three services **in order** and stops at the first one that answers:
 
-Search is **off or asks first by default**. It goes to a provider you configure in Settings → Web search:
+| Order | Service | Endpoint |
+|---|---|---|
+| 1 | free.ai | `api.free.ai` |
+| 2 | Kilo AI Gateway | `ai-gateway.kilo.ai` |
+| 3 | flm.stonech.at | `flm.stonech.at` |
 
-- **Wikipedia** (off until you turn it on);
-- **Brave Search** or **Mojeek** using an API key you provide and keep on the phone; or
-- **your own SearXNG** instance, which you control.
+No login or API key is used, and the developer does not receive a copy of the request or the reply. These services are independent third parties; their own terms and privacy policies apply to what they receive, how long they keep it and where they process it. Because the same message may be tried with the next service if an earlier one fails, it may reach more than one of them.
 
-Before a query is sent, the app checks on the phone whether it contains personal words such as contact names, phone numbers, email addresses, street addresses or postcodes, and shows what will be sent with an option to edit or remove names. When you allow a search, the search words are sent to your chosen provider. The app may then fetch the top result pages from the websites that published them so it can answer from those pages. Those providers and websites receive your query and standard request information such as your IP address, and they handle it under their own privacy policies. Search sources open in your browser only when you tap them.
+### 5.2 Offline fallback
 
-### 5.3 Edge mode — your own server (optional, off by default)
+If no AI service can be reached, the app replies using a small built-in grammar helper. In that case nothing is sent over the internet for that message.
 
-In Settings → **Your server**, you can point the app at a compatible server that **you** run on your own computer, home network or Tailscale tailnet. If you enable it, requests that would otherwise run on the phone—such as chats, prompts and tool actions, notes or snippets needed to answer, photos, documents, voice/Talk turns and read-aloud text—are sent to that server for processing. The app sends them directly from your phone to the address you configured; the developer does not operate that server and never receives a copy.
+### 5.3 Speech recognition and read-aloud
 
-The server address and gateway key are stored on your phone; the key is kept encrypted with Android's keystore. A plain local-network address is not encrypted, so the app warns you and recommends a tailnet address or HTTPS. The operator of the server (you) is responsible for how it stores and processes those requests.
+- **Listening:** when you tap **Speak**, the app asks Android's speech recognition service, usually **Google Speech Services** (`com.google.android.tts` on many devices) or the recognition service chosen in your phone's settings, to transcribe your speech. Depending on your device, language pack and settings, that service may recognise speech on the device or send audio to the provider's servers. The app itself receives only the recognised text and a volume level for the waveform.
+- **Read-aloud:** replies are spoken by your phone's **text-to-speech engine** (usually Google Text-to-Speech or the engine selected in your phone's settings). The reply text is handed to that engine to be spoken. The app does not record your voice, store audio, or keep the recognised text after the conversation is cleared.
 
-### 5.4 Network log
+Those services are provided by your phone's platform or the provider selected in system settings, not by the developer, and their own privacy policies govern them.
 
-The app keeps a **local log** of every network request it makes, shown in **Settings → Privacy**. Entries include the time, host, full URL with API keys blanked, a short label, content sent beyond the address (for example search words or a file name), bytes received and whether the request succeeded, including failed or interrupted requests. You can review, export or delete this log inside the app.
+### 5.4 No other network use
+
+The app has no update check, no analytics upload, no ads and no remote configuration. It refuses unencrypted HTTP traffic.
 
 ---
 
-## 6. Sharing, export and other apps
+## 6. Sharing and other apps
 
-The developer receives nothing when you use these features:
-
-- **Export all** creates a ZIP file with your notes, ideas, journal, to-dos, chats and a JSON copy of the app's data, saved to a location you choose. Models, pictures and settings are not included.
-- **Share** or **Copy** sends the selected item—such as a note, crash report or network log—to the app or destination you choose through Android's share sheet.
-- **Tool actions** can open a link, map, dialer, message compose screen, calendar or other app after you confirm. Some of those apps may sync with your accounts (for example, choosing a Google calendar or contacts), under their own policies.
-- **Reminders, widgets, notifications and the Quick Settings tile** show your content on your device; they do not send it to us.
+The app does not share data with the developer or with any other app. It does not have share, export or social features. It only opens the Android system microphone permission prompt on first use and hands speech/text to the phone's speech and text-to-speech services as described above.
 
 ---
 
 ## 7. Data retention and deletion
 
-We retain no data about you because we never receive it. On your device, data stays until you delete it:
+The developer holds no data about you, so there is nothing for the developer to retain or delete.
 
-- Delete individual notes, chats, memories or other items in the app.
-- Use **Settings → Privacy → Clear chats** to remove chat history and stored chat pictures.
-- Use **Settings → Privacy → Delete everything** to erase notes, journal, to-dos, chats, reminders, searches, the network log, action history, pictures, the queue, the app's own calendar and settings. You can also choose to delete downloaded models.
-- Uninstalling the app removes its private storage.
+| Data | Where it lives | How it is removed |
+|---|---|---|
+| Current conversation on screen | App memory only | Tap **Start over**, leave the app, close it, or restart the phone |
+| Recognised speech text | App memory only, after the speech service returns it | Same as above |
+| Voice audio | Handled by your phone's speech recognition service; the app does not receive or store it | Controlled by that service and your device settings |
+| Reply text sent to the text-to-speech engine | Handed to the speech engine to be spoken; not stored by the app | Controlled by that engine |
+| Requests to AI services | Received by the third-party service that answered (or was attempted) | Governed by that service's own privacy policy |
+| App installation and Android system logs | Your phone | Uninstall the app; clear or reset system logs in Android |
 
-Deletion on the device is immediate. There is no server-side copy held by the developer. Export first if you want to keep a copy.
+Uninstalling the app removes the app and everything it kept in memory or in its private storage.
 
 ---
 
 ## 8. Security
 
-Your data is protected by Android's app sandbox, which prevents other apps from reading the app's private storage. Modern Android devices encrypt storage at rest and protect it with your screen lock. The app offers an optional biometric lock for the whole app or for the journal only, using Android's biometric prompt.
-
-Your own API keys (such as a gateway key) are kept encrypted with Android's keystore. No system is completely secure: keep your device screen lock enabled, use a tailnet or HTTPS when connecting to your own server, and keep Android and the app updated. Because nothing is transmitted to the developer, there is no developer-side database that could be breached.
+- All requests from the app to AI services use **HTTPS / TLS**. The app does not permit cleartext (unencrypted) network traffic.
+- The app keeps your conversation only in memory and stores no files or API keys.
+- No app and no network is perfectly secure. Please do not say or type passwords, payment details, identity numbers, health details or other sensitive personal information while practising. Remember that speech recognition can make mistakes, and that replies are generated by AI and may be wrong.
 
 ---
 
 ## 9. Children's privacy
 
-Nasira's English Tutor is a general-purpose study, notebook and assistant app intended for a general audience and is not directed at children under 13 (or the minimum age required in your country). The developer does not knowingly collect information from anyone, of any age. Because the app does not send personal data to the developer, we hold no children's data to delete.
+Nasira's English Tutor is a general-audience English practice app and is not directed at children under 13 (or the minimum age required in your country). The developer does not knowingly collect information from anyone, of any age. Because the app sends messages to third-party AI services and uses the device's speech services, children should use it only with a parent or guardian's permission and supervision, and those third-party services' own age terms apply.
 
 ---
 
 ## 10. Your rights
 
-Privacy laws such as the GDPR and CCPA give you rights to access, correct, export and delete your personal data. Because the developer holds none of your data, you exercise these rights directly on your device:
+Privacy laws such as the GDPR and CCPA give you rights to access, correct, export and delete personal data. Because the developer does not collect or hold any of your data, there is nothing for the developer to look up or erase, and you control everything directly:
 
-- **Access and portability:** use **Settings → Privacy → Export all** for a ZIP copy of your notes, to-dos, journal, chats and app data.
-- **Correction:** edit or delete any item inside the app.
-- **Erasure:** delete items individually, use **Settings → Privacy → Delete everything**, or uninstall the app.
-- **Control over network use:** turn on **Offline**, switch search to Off, disable Edge mode, or deny optional permissions.
+- **Clear the conversation:** tap **Start over** inside the app, or close the app.
+- **Stop internet use:** turn on airplane mode or disconnect from the internet; the app will use its built-in fallback instead.
+- **Stop microphone use:** deny the microphone permission, or type your messages instead.
+- **Remove the app:** uninstall Nasira's English Tutor from Android settings.
+- **Requests to third parties:** contact the relevant AI or speech service directly about data it processed under its own policy.
 
 If you believe your data has somehow reached the developer, contact **huzailimran6688@gmail.com** and we will investigate.
 
@@ -185,29 +159,28 @@ If you believe your data has somehow reached the developer, contact **huzailimra
 
 ## 11. International transfers
 
-We do not transfer your data internationally because we do not collect it. If you choose to use web search, model downloads or Edge mode, the providers or servers you chose may process requests in other countries under their own policies.
+The developer does not collect or transfer your data. When you send a message, the third-party AI service and your phone's speech recognition or text-to-speech provider may process data on servers in the United States or other countries under their own privacy policies.
 
 ---
 
 ## 12. Third-party services
 
-The app bundles no third-party analytics, advertising or crash-reporting services. External services are involved only when you choose a feature:
+The app bundles no third-party analytics, advertising or crash-reporting SDKs. These external services are involved only as you use the app's features:
 
-| Service | When it is contacted | Governed by |
-|---|---|---|
-| Hugging Face (`huggingface.co` and its download CDN) | Only when you tap Download for a model | Hugging Face's privacy policy |
-| Wikipedia | Only if you turn Wikipedia search on and search | Wikimedia's privacy policy |
-| Brave Search or Mojeek | Only if you configure your API key and search | That provider's privacy policy |
-| Your own SearXNG instance | Only if you configure it and search | You, as its operator |
-| Websites in search results | Only when the app reads result pages for a search you allowed, or you open a source | Each website's policy |
-| Your own Edge server | Only if you turn on Edge mode | You, as its operator |
-| Google Play | App distribution and updates; optional device backup if you enable it in Android | Google's privacy policy |
+| Service | When it is contacted | What it receives | Governed by |
+|---|---|---|---|
+| free.ai (`api.free.ai`) | When you send a message, first attempt | Tutor instruction, current conversation turns, IP address and technical request data | free.ai's privacy policy |
+| Kilo AI Gateway (`ai-gateway.kilo.ai`) | If free.ai fails, second attempt | Same as above | Kilo's privacy policy |
+| flm.stonech.at | If the first two fail, third attempt | Same as above | flm.stonech.at's privacy policy |
+| Speech recognition service on your phone (usually Google Speech Services) | When you tap **Speak** | Your voice audio and language setting, processed per the service | The provider's privacy policy (for Google, Google's privacy policy) |
+| Text-to-speech engine on your phone (usually Google Text-to-Speech) | When Nasira reads a reply aloud | The reply text and language setting | The provider's privacy policy |
+| Google Play | App installation and updates | Standard store data | Google's privacy policy |
 
 ---
 
 ## 13. Changes to this policy
 
-If this policy changes, the updated version will be published in this repository with a new **Last updated** date. Material changes will be noted in the app's release notes. Continued use of the app after an update means you accept the revised policy.
+If this policy changes, the updated version will be published at https://huzailimran6688-afk.github.io/nasiras-english-tutor-privacy/ with a new **Last updated** date. Material changes will be noted in the app's release notes or store listing. Continued use of the app after an update means you accept the revised policy.
 
 ---
 
@@ -223,10 +196,11 @@ Email: **huzailimran6688@gmail.com**
 | Question | Answer |
 |---|---|
 | Do you collect personal data? | No |
-| Do you have a server? | No; Edge mode connects only to a server you run yourself |
+| Do you have a server? | No. Messages go directly from your phone to a third-party AI service over HTTPS |
 | Are there ads? | No |
 | Is there analytics or tracking? | No |
-| Does it work offline? | Yes, after models are downloaded or imported |
-| What needs internet? | Optional model downloads, web search/page reading, and your own Edge server |
-| Can I delete my data? | Yes — in the app, or by uninstalling |
-| Do you share data with third parties? | Only when you choose an optional feature such as search, model downloads or Edge mode |
+| Is my conversation saved? | No. It stays in memory on the screen and clears when you tap Start over or leave the app |
+| Does it work offline? | Only the built-in grammar-helper fallback; normal AI replies need an internet connection |
+| What needs internet? | AI replies. Speech recognition may also need internet depending on your phone's service |
+| Can I delete my data? | Yes — tap Start over, close the app, or uninstall it |
+| Do you share data with third parties? | Only as needed to answer: the message and recent turns go to an AI service, and speech/text go to your phone's speech services |

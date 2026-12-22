@@ -1,6 +1,6 @@
 # Nasira's English Tutor — Privacy Policy
 
-Public privacy policy for **Nasira's English Tutor**, an on-device AI study and notebook app for Android.
+Public privacy policy for **Nasira's English Tutor**, a spoken English practice app for Android.
 
 - **App:** Nasira's English Tutor
 - **Package:** `com.lfmpixel.lfm`
@@ -10,7 +10,7 @@ Public privacy policy for **Nasira's English Tutor**, an on-device AI study and 
 
 ## Summary
 
-Nasira's English Tutor stores notes, to-dos, journal entries, chats, memories and settings **on the user's device**. There is no account, no developer server, no advertising, no analytics and no automatic crash reporting. AI answers run on the phone. The optional internet features — model downloads from Hugging Face, web search through a provider the user chooses, and an optional Edge mode that connects to the user's own server — are described in the full policy.
+Nasira's English Tutor listens when you tap **Speak** (or you can type), sends your message and recent conversation turns over HTTPS to a third-party AI chat service for a reply, and reads the answer aloud with your phone's text-to-speech engine. There is **no account, no developer server, no advertising, no analytics and no saved chat history** — the conversation lives only in memory on the screen. A small built-in grammar helper answers when the AI service cannot be reached. The full policy explains what the AI services and the phone's speech recognition and text-to-speech providers receive.
 
 ## Contents
 
