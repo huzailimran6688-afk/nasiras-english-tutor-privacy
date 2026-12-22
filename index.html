@@ -398,7 +398,8 @@
       <h1>Your practice conversation is not kept or sold.</h1>
       <p class="lede">
         Nasira listens when you tap Speak, answers with the help of a third-party AI service, and reads her reply
-        aloud with your phone's text-to-speech. Here is exactly what leaves your phone and what stays on it.
+        aloud in natural English and Urdu neural voices streamed from Microsoft's online read-aloud service (or your
+        phone's text-to-speech if that can't be reached). Here is exactly what leaves your phone and what stays on it.
       </p>
 
       <div class="meta">
@@ -427,9 +428,15 @@
             personal information while practising.
           </li>
           <li>
-            <strong>Speech recognition and read-aloud use the services built into your phone</strong> (for example,
-            Google Speech Services and Google Text-to-Speech). Depending on your device and its settings, they may
-            process your voice or text on the device or on their own servers under their own privacy policies.
+            <strong>To read replies aloud, Nasira uses natural neural voices streamed from Microsoft's online
+            read-aloud speech service over an encrypted connection.</strong> The sentence being spoken and the voice
+            language are sent to that service. If it cannot be reached, the reply is spoken by your phone's built-in
+            text-to-speech engine instead.
+          </li>
+          <li>
+            <strong>Speech recognition uses the service built into your phone</strong> (for example, Google Speech
+            Services). Depending on your device and its settings, it may process your voice on the device or on its
+            own servers under its own privacy policy.
           </li>
           <li>
             <strong>If the AI service cannot be reached</strong> (for example, no internet), the app answers with a
@@ -493,13 +500,13 @@
             <tbody>
               <tr>
                 <td><code>INTERNET</code></td>
-                <td>To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply.</td>
+                <td>To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply, and to stream neural voice audio over an encrypted connection for reading replies aloud.</td>
               </tr>
               <tr>
                 <td><code>RECORD_AUDIO</code></td>
                 <td>
                   Only when you tap <strong>Speak</strong>, so the phone's speech recognition service can turn your
-                  spoken English into text. You can refuse it and still type all messages.
+                  spoken English or Urdu into text. You can refuse it and still type all messages.
                 </td>
               </tr>
             </tbody>
@@ -545,7 +552,8 @@
         <h3>5.2 Offline fallback</h3>
         <p>
           If no AI service can be reached, the app replies using a small built-in grammar helper. In that case nothing
-          is sent over the internet for that message.
+          is sent over the internet for that message. Reading that fallback reply aloud still tries the online neural
+          voice and, if that is unreachable too, falls back to your phone's text-to-speech engine.
         </p>
 
         <h3>5.3 Speech recognition and read-aloud</h3>
@@ -553,21 +561,30 @@
           <li>
             <strong>Listening:</strong> when you tap <strong>Speak</strong>, the app asks Android's speech recognition
             service, usually <strong>Google Speech Services</strong> (<code>com.google.android.tts</code> on many
-            devices) or the recognition service chosen in your phone's settings, to transcribe your speech. Depending
-            on your device, language pack and settings, that service may recognise speech on the device or send audio
-            to the provider's servers. The app itself receives only the recognised text and a volume level for the
+            devices) or the recognition service chosen in your phone's settings, to transcribe your speech in English
+            (<code>en-US</code>) or Urdu (<code>ur-PK</code>), depending on the language you selected. Depending on
+            your device, language pack and settings, that service may recognise speech on the device or send audio to
+            the provider's servers. The app itself receives only the recognised text and a volume level for the
             waveform.
           </li>
           <li>
-            <strong>Read-aloud:</strong> replies are spoken by your phone's <strong>text-to-speech engine</strong>
-            (usually Google Text-to-Speech or the engine selected in your phone's settings). The reply text is handed
-            to that engine to be spoken. The app does not record your voice, store audio, or keep the recognised text
-            after the conversation is cleared.
+            <strong>Read-aloud (neural voice):</strong> to read replies aloud in natural English and Urdu voices, the
+            app sends the sentence being spoken and its language to <strong>Microsoft's online read-aloud speech
+            service</strong> (<code>speech.platform.bing.com</code>) over an encrypted TLS WebSocket connection. The
+            audio is streamed back and played immediately; the app does not record your voice or store the audio.
+            Microsoft's privacy policy governs that service.
           </li>
+          <li>
+            <strong>Read-aloud (fallback):</strong> if the online neural voice cannot be reached (for example, no
+            internet or a network block), the reply is spoken by your phone's <strong>text-to-speech engine</strong>
+            (usually Google Text-to-Speech or the engine selected in your phone's settings). The reply text is handed
+            to that engine to be spoken.
+          </li>
+          <li>The app does not record your voice, store audio, or keep the recognised text after the conversation is cleared.</li>
         </ul>
         <p>
-          Those services are provided by your phone's platform or the provider selected in system settings, not by the
-          developer, and their own privacy policies govern them.
+          Those services are provided by Microsoft, your phone's platform, or the provider selected in system settings
+          — not by the developer — and their own privacy policies govern them.
         </p>
 
         <h3>5.4 No other network use</h3>
@@ -580,7 +597,7 @@
         <p>
           The app does not share data with the developer or with any other app. It does not have share, export or
           social features. It only opens the Android system microphone permission prompt on first use and hands
-          speech/text to the phone's speech and text-to-speech services as described above.
+          speech/text to the phone's speech services and to Microsoft's online read-aloud service as described above.
         </p>
 
         <h2 id="deletion">7. Data retention and deletion</h2>
@@ -607,7 +624,12 @@
                 <td>Controlled by that service and your device settings</td>
               </tr>
               <tr>
-                <td>Reply text sent to the text-to-speech engine</td>
+                <td>Reply text sent to Microsoft's online read-aloud service</td>
+                <td>Sent over an encrypted connection to be turned into speech audio; the app does not store the text or audio</td>
+                <td>Governed by Microsoft's privacy policy</td>
+              </tr>
+              <tr>
+                <td>Reply text sent to the phone's text-to-speech engine (fallback)</td>
                 <td>Handed to the speech engine to be spoken; not stored by the app</td>
                 <td>Controlled by that engine</td>
               </tr>
@@ -630,7 +652,7 @@
 
         <h2 id="security">8. Security</h2>
         <ul>
-          <li>All requests from the app to AI services use <strong>HTTPS / TLS</strong>. The app does not permit cleartext (unencrypted) network traffic.</li>
+          <li>All requests from the app to AI and read-aloud services use <strong>HTTPS / TLS</strong>. The app does not permit cleartext (unencrypted) network traffic.</li>
           <li>The app keeps your conversation only in memory and stores no files or API keys.</li>
           <li>
             No app and no network is perfectly secure. Please do not say or type passwords, payment details, identity
@@ -668,9 +690,10 @@
 
         <h2 id="transfers">11. International transfers</h2>
         <p>
-          The developer does not collect or transfer your data. When you send a message, the third-party AI service
-          and your phone's speech recognition or text-to-speech provider may process data on servers in the United
-          States or other countries under their own privacy policies.
+          The developer does not collect or transfer your data. When you send a message or have a reply read aloud, the
+          third-party AI service, Microsoft's online read-aloud service and your phone's speech recognition or
+          text-to-speech provider may process data on servers in the United States or other countries under their own
+          privacy policies.
         </p>
 
         <h2 id="third-parties">12. Third-party services</h2>
@@ -709,8 +732,14 @@
                 <td>The provider's privacy policy (for Google, Google's privacy policy)</td>
               </tr>
               <tr>
-                <td>Text-to-speech engine on your phone (usually Google Text-to-Speech)</td>
+                <td>Microsoft online read-aloud speech service (<code>speech.platform.bing.com</code>)</td>
                 <td>When Nasira reads a reply aloud</td>
+                <td>The reply sentence text and voice language (English or Urdu), sent over an encrypted WebSocket connection</td>
+                <td>Microsoft's privacy policy</td>
+              </tr>
+              <tr>
+                <td>Text-to-speech engine on your phone (usually Google Text-to-Speech)</td>
+                <td>If the online read-aloud service cannot be reached</td>
                 <td>The reply text and language setting</td>
                 <td>The provider's privacy policy</td>
               </tr>
@@ -751,9 +780,9 @@
               <tr><td>Is there analytics or tracking?</td><td class="no">No</td></tr>
               <tr><td>Is my conversation saved?</td><td class="no">No. It stays in memory on the screen and clears when you tap Start over or leave the app</td></tr>
               <tr><td>Does it work offline?</td><td>Only the built-in grammar-helper fallback; normal AI replies need an internet connection</td></tr>
-              <tr><td>What needs internet?</td><td>AI replies. Speech recognition may also need internet depending on your phone's service</td></tr>
+              <tr><td>What needs internet?</td><td>AI replies and the natural neural read-aloud voice. Speech recognition may also need internet depending on your phone's service. Without internet the app falls back to its built-in grammar helper and the phone's text-to-speech</td></tr>
               <tr><td>Can I delete my data?</td><td>Yes — tap Start over, close the app, or uninstall it</td></tr>
-              <tr><td>Do you share data with third parties?</td><td>Only as needed to answer: the message and recent turns go to an AI service, and speech/text go to your phone's speech services</td></tr>
+              <tr><td>Do you share data with third parties?</td><td>Only as needed to answer and read aloud: the message and recent turns go to an AI service, the reply sentence goes to Microsoft's read-aloud service, and listening goes through your phone's speech service</td></tr>
             </tbody>
           </table>
         </div>
