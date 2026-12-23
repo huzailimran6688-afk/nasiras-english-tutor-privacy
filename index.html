@@ -6,7 +6,7 @@
     <title>Nasira's English Tutor — Privacy Policy</title>
     <meta
       name="description"
-      content="Privacy policy for Nasira's English Tutor, an English-learning app for Urdu speakers on Android. No account, no ads, no analytics; chats and progress are saved only on your phone; dictation runs on-device with Whisper; AI messages and read-aloud text go over HTTPS to third-party services."
+      content="Privacy policy for Nasira's English Tutor, an English-learning app for Urdu speakers on Android. No account, no ads, no analytics; chats and progress are saved only on your phone; dictation runs on-device with Whisper; AI messages and read-aloud text go over HTTPS to third-party services, or to your own local AI server in optional Local model mode."
     />
     <meta name="theme-color" content="#F7F3EA" />
     <style>
@@ -431,6 +431,14 @@
             personal information while practising.
           </li>
           <li>
+            <strong>You can switch to a local AI model instead.</strong> Settings → AI engine → Local model
+            lets you point the app at a local server you run yourself (for example llama.cpp or Ollama on this phone
+            or on a PC on your Wi-Fi) with a local omni model such as LFM3-Omni-2B, Qwen2.5-Omni-3B, MiniCPM-o or
+            Gemma 3n. In local mode your messages go only to that local server — not to the free AI gateways,
+            Microsoft or the developer. `http://` traffic to a local server on your Wi-Fi is unencrypted, so use
+            local mode only on networks you trust.
+          </li>
+          <li>
             <strong>Dictation is on-device.</strong> Whisper (<code>whisper.cpp</code>) transcribes your speech natively
             on the phone; recordings are processed in memory and are not stored or uploaded. The Whisper model file is
             downloaded once from Hugging Face. Phone speech recognition is used only if Whisper isn't installed or you
@@ -480,8 +488,14 @@
             practice, tutor turns) is used to show your streak, quests and practice heatmap.
           </li>
           <li>
-            <strong>Settings:</strong> daily XP goal, speech engine choice (Whisper on-device or Phone speech) and
-            chosen English/Urdu voice names.
+            <strong>Settings:</strong> daily XP goal, speech engine choice (Whisper on-device or Phone speech),
+            chosen English/Urdu voice names, AI engine choice (Default online or Local model), local server URL and
+            selected local model name.
+          </li>
+          <li>
+            <strong>Local model downloads:</strong> local AI model files are not bundled with or downloaded by the
+            app. If you choose Local model mode you run your own local server and models; the app stores only the
+            server address and model name you enter.
           </li>
           <li>
             <strong>Whisper model file:</strong> if you download on-device dictation, the model file (about 74 MB or
@@ -528,7 +542,7 @@
             <tbody>
               <tr>
                 <td><code>INTERNET</code></td>
-                <td>To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply; to stream neural voice audio over an encrypted connection; and to download the optional Whisper dictation model once.</td>
+                <td>To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply (or to the local AI server address you configure in Local model mode); to stream neural voice audio over an encrypted connection; and to download the optional Whisper dictation model once.</td>
               </tr>
               <tr>
                 <td><code>RECORD_AUDIO</code></td>
@@ -576,6 +590,19 @@
           services are independent third parties; their own terms and privacy policies apply to what they receive, how
           long they keep it and where they process it. Because the same message may be tried with the next service if
           an earlier one fails, it may reach more than one of them.
+        </p>
+        <h3>5.1.1 Local model mode (optional)</h3>
+        <p>
+          If you choose <strong>Settings → AI engine → Local model</strong>, the app does not send your tutor
+          messages to free.ai, Kilo AI Gateway or flm.stonech.at. Instead it sends them to the local server address
+          you enter (for example <code>http://127.0.0.1:8080</code> for a server on the same phone, or your
+          computer's local Wi-Fi address). That local server is run by you, not by the developer. When the selected
+          local model has a <code>/tts</code> endpoint, the reply text is sent to the same local server to generate
+          speech audio; otherwise the reply is read with the app's neural or phone text-to-speech voices as
+          described above. The app never falls back to the cloud AI gateways automatically while Local model mode is
+          selected. If the local address uses <code>http://</code>, that traffic is not encrypted and only goes over
+          your own network or loopback — use local mode only on networks you trust, or configure your local server
+          with HTTPS.
         </p>
 
         <h3>5.2 Offline fallback and offline learning</h3>
@@ -628,8 +655,10 @@
 
         <h3>5.4 No other network use</h3>
         <p>
-          The app has no update check, no analytics upload, no ads and no remote configuration. It refuses unencrypted
-          HTTP traffic.
+          The app has no update check, no analytics upload, no ads and no remote configuration. All built-in
+          internet services (AI gateways, Microsoft read-aloud, Hugging Face download) use HTTPS/TLS. The optional
+          Local model mode connects only to the local server address you configure; if that address uses
+          <code>http://</code> on your local network, that local connection is unencrypted and is your choice.
         </p>
 
         <h2 id="sharing">6. Sharing and other apps</h2>
@@ -707,7 +736,7 @@
 
         <h2 id="security">8. Security</h2>
         <ul>
-          <li>All requests from the app to AI, read-aloud and model-download services use <strong>HTTPS / TLS</strong>. The app does not permit cleartext (unencrypted) network traffic.</li>
+          <li>All requests from the app to the built-in AI, read-aloud and model-download services use <strong>HTTPS / TLS</strong>. The optional Local model mode connects only to the server address you enter; use HTTPS or a trusted local network, because <code>http://</code> traffic to a local server is not encrypted.</li>
           <li>Your chats and progress are kept in the app's private storage on this phone (protected by Android's app sandbox), not on a developer server. Android cloud backup and device transfer are disabled for the app's data.</li>
           <li>
             No app and no network is perfectly secure. Please do not say or type passwords, payment details, identity
@@ -783,6 +812,12 @@
                 <td>flm.stonech.at's privacy policy</td>
               </tr>
               <tr>
+                <td>Your local AI server (address you enter in Settings → AI engine → Local model)</td>
+                <td>Only when Local model mode is selected</td>
+                <td>Your tutor messages, recent conversation turns and (if supported) reply text for <code>/tts</code> — sent only to the server you run; not to the developer</td>
+                <td>You control that server and its network</td>
+              </tr>
+              <tr>
                 <td>Hugging Face (<code>huggingface.co</code>)</td>
                 <td>When you download the Whisper dictation model (once, optional)</td>
                 <td>Standard download request data such as IP address and user agent; not your voice or messages</td>
@@ -844,14 +879,14 @@
             </thead>
             <tbody>
               <tr><td>Do you collect personal data?</td><td class="no">No</td></tr>
-              <tr><td>Do you have a server?</td><td>No. Messages go directly from your phone to a third-party AI service over HTTPS</td></tr>
+              <tr><td>Do you have a server?</td><td>No. In the default mode messages go directly from your phone to a third-party AI service over HTTPS; in Local model mode they go only to the local server you configure. Your chats and progress stay on your phone</td></tr>
               <tr><td>Are there ads?</td><td class="no">No</td></tr>
               <tr><td>Is there analytics or tracking?</td><td class="no">No</td></tr>
               <tr><td>Is my conversation saved?</td><td>Yes — locally on this phone only, so you can reopen chats and keep your progress. Clear it in Settings or uninstall the app; the developer never receives it</td></tr>
               <tr><td>Does it work offline?</td><td>Lessons, review, typing, dictionary, grammar tools and the offline grammar helper work offline. Whisper dictation works offline once its model is downloaded. AI replies and neural voices need internet</td></tr>
               <tr><td>What needs internet?</td><td>AI tutor replies, the neural read-aloud voices, and the one-time Whisper model download. Phone speech recognition may also need internet depending on your phone's service</td></tr>
               <tr><td>Can I delete my data?</td><td>Yes — Settings → Clear conversation history, Settings → Reset all progress &amp; chats, delete the Whisper model, or uninstall the app</td></tr>
-              <tr><td>Do you share data with third parties?</td><td>Only as needed to work: the message and recent turns go to an AI service, the spoken text goes to Microsoft's read-aloud service, the model download request goes to Hugging Face, and phone speech recognition is used only if selected or if Whisper isn't downloaded</td></tr>
+              <tr><td>Do you share data with third parties?</td><td>Only as needed to work: in Online AI mode the message and recent turns go to an AI service; the spoken text goes to Microsoft's read-aloud service; the model download request goes to Hugging Face; phone speech recognition is used only if selected or if Whisper isn't downloaded. In Local model mode, messages go only to the local server you run</td></tr>
             </tbody>
           </table>
         </div>

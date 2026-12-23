@@ -18,6 +18,7 @@ Nasira's English Tutor helps you learn English through short lessons, a speaking
 - **Your chats and progress are saved only on this phone.** Tutor conversations, lesson progress, saved words, review schedule, mistakes, activity history and settings live in the app's private storage on your device. They are not uploaded to the developer and are not backed up to the cloud. You can clear them at any time in **Settings**.
 - **No account, no sign-up, no ads, no analytics and no tracking.** The developer runs no server and receives no copy of your conversations or progress.
 - **To answer you, the app sends your message and recent conversation turns to a third-party AI service over an encrypted HTTPS connection.** These are free, publicly accessible AI gateways with no login. Do not share sensitive personal information while practising.
+- **You can switch to a local AI model instead.** Settings → AI engine lets you choose "Local model" and point the app at a local server you run yourself (for example llama.cpp or Ollama on this phone or on a PC on your Wi-Fi) with a local omni model such as LFM3-Omni-2B, Qwen2.5-Omni-3B, MiniCPM-o or Gemma 3n. In local mode your messages go only to that local server and are not sent to the free AI gateways, Microsoft, or the developer. Text to a local server on your Wi-Fi may travel over unencrypted HTTP, so use local mode only on networks you trust.
 - **Dictation is on-device.** Speech is transcribed by **Whisper (whisper.cpp)** running natively on your phone; recorded audio is processed in memory and is not stored or uploaded. The app downloads the Whisper model file once from Hugging Face. If Whisper is not installed or you choose Phone speech, your phone's speech recognition service is used instead.
 - **Replies are read aloud with neural voices** streamed from Microsoft's online read-aloud speech service over an encrypted connection, with your phone's built-in text-to-speech as a fallback when offline. You can choose the English and Urdu voices.
 - **If the AI service cannot be reached** (for example, no internet), the app answers with a small built-in offline grammar helper; lessons, review, typing, dictionary and grammar tools also work offline.
@@ -39,7 +40,8 @@ Everything you create in the app is stored **only in the app's private storage o
 - **Tutor conversations:** chat sessions (title, language mode, timestamps) and their message transcripts are saved locally so you can reopen and continue them from the History screen or sidebar.
 - **Learning progress:** completed lessons, best scores, saved vocabulary words and their review schedule, mistakes waiting to be fixed, achievements and daily goals.
 - **Activity history:** a local log of completed activities (lessons, reviews, speaking/typing practice, tutor turns) is used to show your streak, quests and practice heatmap.
-- **Settings:** daily XP goal, speech engine choice (Whisper on-device or Phone speech) and chosen English/Urdu voice names.
+- **Settings:** daily XP goal, speech engine choice (Whisper on-device or Phone speech), chosen English/Urdu voice names, AI engine choice (Default online or Local model), local server URL and selected local model name.
+- **Local model downloads:** local AI model files are not bundled with or downloaded by the app. If you choose Local model mode you run your own local server and models; the app stores only the server address and model name you enter.
 - **Whisper model file:** if you download on-device dictation, the model file (about 74 MB or 142 MB) is stored in the app's private files folder and can be deleted in Settings.
 - **Not saved:** voice recordings are processed in memory for dictation and are not stored. Audio replies from the read-aloud service are streamed for playback and are not saved.
 - **Android backup:** cloud backup and device-to-device transfer are disabled for the app's data (`allowBackup="false"`). Nothing is synced to an account or server.
@@ -68,7 +70,7 @@ The app asks only for what it needs, and only when it needs it.
 
 | Permission | Why it is used |
 |---|---|
-| `INTERNET` | To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply; to stream neural voice audio over an encrypted connection; and to download the optional Whisper dictation model once. |
+| `INTERNET` | To send your message and recent conversation turns over HTTPS to the AI service that writes Nasira's reply (or to the local AI server address you configure in Local model mode); to stream neural voice audio over an encrypted connection; and to download the optional Whisper dictation model once. |
 | `RECORD_AUDIO` | Only when you tap Speak, Say it or the microphone button, so your speech can be transcribed on the device by Whisper (or by your phone's speech recognition service if you choose Phone speech). You can refuse it and still type everything. |
 
 The app does not request camera, contacts, location, calendar, notification, storage or biometric permissions.
@@ -96,6 +98,10 @@ The app tries these three services **in order** and stops at the first one that 
 
 No login or API key is used, and the developer does not receive a copy of the request or the reply. These services are independent third parties; their own terms and privacy policies apply to what they receive, how long they keep it and where they process it. Because the same message may be tried with the next service if an earlier one fails, it may reach more than one of them.
 
+#### Local model mode (optional)
+
+If you choose **Settings → AI engine → Local model**, the app does not send your tutor messages to free.ai, Kilo AI Gateway or flm.stonech.at. Instead it sends them to the local server address you enter (for example `http://127.0.0.1:8080` for a server on the same phone, or your computer's local Wi-Fi address). That local server is run by you, not by the developer. When the selected local model has a `/tts` endpoint, the reply text is sent to the same local server to generate speech audio; otherwise the reply is read with the app's neural or phone text-to-speech voices as described above. The app never falls back to the cloud AI gateways automatically while Local model mode is selected. If the local address uses `http://`, that traffic is not encrypted and only goes over your own network or loopback — use local mode only on networks you trust, or configure your local server with HTTPS.
+
 ### 5.2 Offline fallback and offline learning
 
 If no AI service can be reached, the tutor replies using a small built-in grammar helper and no message is sent over the internet. Lessons, phrase practice (typing and dictation exercises), typing drills, review, dictionary, grammar and verb tools work offline because their content is bundled in the app. Reading fallback replies aloud still tries the online neural voice and, if that is unreachable too, falls back to your phone's text-to-speech engine.
@@ -112,7 +118,7 @@ Those services are provided by Microsoft, Hugging Face, your phone's platform, o
 
 ### 5.4 No other network use
 
-The app has no update check, no analytics upload, no ads and no remote configuration. It refuses unencrypted HTTP traffic.
+The app has no update check, no analytics upload, no ads and no remote configuration. All built-in internet services (AI gateways, Microsoft read-aloud, Hugging Face download) use HTTPS/TLS. The optional Local model mode connects only to the local server address you configure; if that address uses `http://` on your local network, that local connection is unencrypted and is your choice.
 
 ---
 
@@ -145,7 +151,7 @@ Uninstalling the app removes the app and everything it stored in its private sto
 
 ## 8. Security
 
-- All requests from the app to AI, read-aloud and model-download services use **HTTPS / TLS**. The app does not permit cleartext (unencrypted) network traffic.
+- All requests from the app to the built-in AI, read-aloud and model-download services use **HTTPS / TLS**. The optional Local model mode connects only to the server address you enter; use HTTPS or a trusted local network, because `http://` traffic to a local server is not encrypted.
 - Your chats and progress are kept in the app's private storage on this phone (protected by Android's app sandbox), not on a developer server. Android cloud backup and device transfer are disabled for the app's data.
 - No app and no network is perfectly secure. Please do not say or type passwords, payment details, identity numbers, health details or other sensitive personal information while practising. Remember that speech recognition can make mistakes, and that replies are generated by AI and may be wrong.
 
@@ -188,6 +194,7 @@ The app bundles no third-party analytics, advertising or crash-reporting SDKs. T
 | free.ai (`api.free.ai`) | When you send a tutor message, first attempt | Tutor instruction, current conversation turns, IP address and technical request data | free.ai's privacy policy |
 | Kilo AI Gateway (`ai-gateway.kilo.ai`) | If free.ai fails, second attempt | Same as above | Kilo's privacy policy |
 | flm.stonech.at | If the first two fail, third attempt | Same as above | flm.stonech.at's privacy policy |
+| Your local AI server (address you enter in Settings → AI engine → Local model) | Only when Local model mode is selected | Your tutor messages, recent conversation turns and (if supported) reply text for `/tts` — sent only to the server you run; not to the developer | You control that server and its network |
 | Hugging Face (`huggingface.co`) | When you download the Whisper dictation model (once, optional) | Standard download request data such as IP address and user agent; not your voice or messages | Hugging Face's privacy policy |
 | Whisper (`whisper.cpp`, on-device) | When you tap the microphone with Whisper selected | Nothing leaves the phone; audio is transcribed locally | Open-source software (MIT), no service | 
 | Speech recognition service on your phone (usually Google Speech Services) | Only if Whisper is not downloaded/selected or you choose Phone speech | Your voice audio and language setting, processed per the service | The provider's privacy policy (for Google, Google's privacy policy) |
@@ -215,11 +222,11 @@ Email: **huzailimran6688@gmail.com**
 | Question | Answer |
 |---|---|
 | Do you collect personal data? | No |
-| Do you have a server? | No. Messages go directly from your phone to third-party services over HTTPS; your chats and progress stay on your phone |
+| Do you have a server? | No. In the default mode messages go directly from your phone to a third-party AI service over HTTPS; in Local model mode they go only to the local server you configure. Your chats and progress stay on your phone |
 | Are there ads? | No |
 | Is there analytics or tracking? | No |
 | Is my conversation saved? | Yes — locally on this phone only, so you can reopen chats and keep your progress. Clear it in Settings or uninstall the app; the developer never receives it |
 | Does it work offline? | Lessons, review, typing, dictionary, grammar tools and the offline grammar helper work offline. Whisper dictation works offline once its model is downloaded. AI replies and neural voices need internet |
 | What needs internet? | AI tutor replies, the neural read-aloud voices, and the one-time Whisper model download. Phone speech recognition may also need internet depending on your phone's service |
 | Can I delete my data? | Yes — Settings → Clear conversation history, Settings → Reset all progress & chats, delete the Whisper model, or uninstall the app |
-| Do you share data with third parties? | Only as needed to work: the message and recent turns go to an AI service, the spoken text goes to Microsoft's read-aloud service, the model download request goes to Hugging Face, and phone speech recognition is used only if selected or if Whisper isn't downloaded |
+| Do you share data with third parties? | Only as needed to work: in Online AI mode the message and recent turns go to an AI service; the spoken text goes to Microsoft's read-aloud service; the model download request goes to Hugging Face; phone speech recognition is used only if selected or if Whisper isn't downloaded. In Local model mode, messages go only to the local server you run |
